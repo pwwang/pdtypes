@@ -1,0 +1,5 @@
+/* Slight tightening of the default Material table spacing. */
+.md-typeset table:not([class]) td,
+.md-typeset table:not([class]) th {
+    padding: 0.4em 0.8em;
+}
