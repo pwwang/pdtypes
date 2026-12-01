@@ -12,9 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [3.8, 3.9, "3.10", "3.11", "3.12", "3.13"]
+        python-version: [3.9, "3.10", "3.11", "3.12", "3.13"]
         pandas: [
-          pandas==2.0.0,
           pandas==2.1.4,
           pandas==2.2.3,
           pandas==2.3.0,
@@ -22,35 +21,16 @@ jobs:
           pandas  # latest pandas for the specific python version
         ]
         # available combinations
-        # python3.8 -> pandas 2.0.x
         # python3.9 -> pandas 2.1.x, 2.2.x, 2.3.x
         # python3.10 -> pandas 2.1.x, 2.2.x, 2.3.x
         # python3.11 -> pandas 2.1.x, 2.2.x, 2.3.x, 3.0.x
         # python3.12 -> pandas 2.1.x, 2.2.x, 2.3.x, 3.0.x
-        # python3.13 -> pandas 2.1.x, 2.2.x, 2.3.x, 3.0.x
+        # python3.13 -> pandas 2.2.x, 2.3.x, 3.0.x
         exclude:
-          - python-version: 3.8
-            pandas: pandas==2.1.4
-          - python-version: 3.8
-            pandas: pandas==2.2.3
-          - python-version: 3.8
-            pandas: pandas==2.3.0
-          - python-version: 3.8
-            pandas: pandas==3.0.0
-          - python-version: 3.9
-            pandas: pandas==2.0.0
           - python-version: 3.9
             pandas: pandas==3.0.0
           - python-version: "3.10"
-            pandas: pandas==2.0.0
-          - python-version: "3.10"
             pandas: pandas==3.0.0
-          - python-version: 3.11
-            pandas: pandas==2.0.0
-          - python-version: 3.12
-            pandas: pandas==2.0.0
-          - python-version: 3.13
-            pandas: pandas==2.0.0
           - python-version: 3.13
             pandas: pandas==2.1.4
 
@@ -67,12 +47,14 @@ jobs:
         env:
           PANDAS: ${{ matrix.pandas }}
       - name: Test with pytest
-        run: uv run pytest tests/ --junitxml=junit/test-results-${{ matrix.python-version }}.xml
+        run: >-
+          uv run pytest tests/
+          --junitxml=junit/${{ matrix.python-version }}-${{ matrix.pandas }}.xml
       - name: Upload pytest test results
         uses: actions/upload-artifact@v7
         with:
           name: pytest-results-${{ matrix.python-version }}-${{ matrix.pandas }}
-          path: junit/test-results-${{ matrix.python-version }}-${{ matrix.pandas }}.xml
+          path: junit/${{ matrix.python-version }}-${{ matrix.pandas }}.xml
         # Use always() to always run this step to publish test results when there are test failures
         if: ${{ always() }}
       - name: Run codacy-coverage-reporter
