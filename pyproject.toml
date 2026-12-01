@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pdtypes"
-version = "0.3.1"
+dynamic = ["version"]
 description = "Show data types for pandas data frames in terminal and notebooks"
 authors = [{ name = "pwwang", email = "pwwang@pwwang.com" }]
 license = { text = "BSD 3-Clause" }
@@ -13,6 +13,9 @@ requires-python = ">=3.9"
 dependencies = [
     "pandas>=2.1",
 ]
+
+[tool.hatch.version]
+path = "pdtypes/__init__.py"
 
 [project.urls]
 Homepage = "https://github.com/pwwang/pdtypes"
