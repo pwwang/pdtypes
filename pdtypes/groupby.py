@@ -4,8 +4,6 @@ from pandas.core.groupby import DataFrameGroupBy
 
 orig_dataframegroupby_repr_html_ = getattr(DataFrameGroupBy, "_repr_html_", None)
 orig_dataframegroupby__repr__ = DataFrameGroupBy.__repr__
-orig_dataframe_repr_html_ = getattr(DataFrame, "_repr_html_", None)
-orig_dataframe__repr__ = DataFrame.__repr__
 
 
 @contextmanager

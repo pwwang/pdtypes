@@ -1,6 +1,5 @@
 
 [run]
-omit = liquid/patching.py
 
 [report]
 exclude_lines =

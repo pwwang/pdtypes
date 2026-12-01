@@ -29,6 +29,19 @@ except ImportError:  # pragma: no cover
 from pandas.io.formats.string import StringFormatter
 
 
+def _format_multi(index, sparsify):
+    """Format a MultiIndex for display across pandas 2.0 to 3.x.
+
+    pandas 2.2 deprecated `Index.format` in favour of `_format_multi`, and
+    pandas 3.0 removed it. Prefer the new API so the deprecated one never
+    emits a FutureWarning (the test suite turns warnings into errors); fall
+    back to `format` on pandas < 2.2.
+    """
+    if hasattr(index, "_format_multi"):
+        return index._format_multi(sparsify=sparsify, include_names=False)
+    return index.format(sparsify=sparsify, adjoin=False, names=False)
+
+
 class PdtypesDataFrameFormatter(DataFrameFormatter):
     """Custom formatter for DataFrame"""
 
@@ -94,22 +107,22 @@ class PdtypesHTMLFormatter(HTMLFormatter):
 
         nrows = len(self.fmt.tr_frame) + 1
 
+        index_values = []
         if self.fmt.index:
             fmtter = self.fmt._get_formatter("__index__") or str
-            index_values = self.fmt.tr_frame.index.map(fmtter)
-
-        # pandas 2.2
-        index_values = list(index_values)
-        # dtype row
-        index_values.insert(0, "")
+            index_values = list(self.fmt.tr_frame.index.map(fmtter))
+            # dtype row
+            index_values.insert(0, "")
 
         row: List[str] = []
         for i in range(nrows):
 
             if (
                 is_truncated_vertically
-                and i == (self.fmt.tr_row_num)
-            ):  # pragma: no cover
+                # +1: we added the dtype row, so `i` runs one ahead of the
+                # data-row position that tr_row_num refers to
+                and i == (self.fmt.tr_row_num + 1)
+            ):
                 str_sep_row = ["..."] * len(row)
                 tags = (
                     {
@@ -168,16 +181,7 @@ class PdtypesHTMLFormatter(HTMLFormatter):
         nrows = len(frame) + 1
 
         assert isinstance(frame.index, MultiIndex)
-        try:
-            idx_values = frame.index.format(
-                sparsify=False, adjoin=False, names=False
-            )
-        except AttributeError:
-            # pandas v3: Removed Index.format, use Index.astype() with str
-            # or Index.map() with a formatter function instead (GH 55439)
-            idx_values = frame.index._format_multi(
-                sparsify=False, include_names=False
-            )
+        idx_values = _format_multi(frame.index, sparsify=False)
 
         # add dtype row
         len_idx_values = len(idx_values)
@@ -187,16 +191,7 @@ class PdtypesHTMLFormatter(HTMLFormatter):
         if self.fmt.sparsify:
             # GH3547
             sentinel = lib.no_default
-            try:
-                levels = frame.index.format(
-                    sparsify=sentinel, adjoin=False, names=False
-                )
-            except AttributeError:
-                # pandas v3: Removed Index.format, use Index.astype() with str
-                # or Index.map() with a formatter function instead (GH 55439)
-                levels = frame.index._format_multi(
-                    sparsify=sentinel, include_names=False
-                )
+            levels = _format_multi(frame.index, sparsify=sentinel)
 
             levels = [("",) + level for level in levels]
             level_lengths = get_level_lengths(levels, sentinel)
@@ -312,13 +307,8 @@ class PdtypesHTMLFormatter(HTMLFormatter):
                         nindex_levels=self.row_levels,
                     )
 
-                idx_values = list(
-                    zip(
-                        *frame.index.format(
-                            sparsify=False, adjoin=False, names=False
-                        )
-                    )
-                )
+                flat = _format_multi(frame.index, sparsify=False)
+                idx_values = list(zip(*flat))
                 idx_values.insert(0, ("",) * len_idx_values)
                 row = []
                 row.extend(idx_values[i])
