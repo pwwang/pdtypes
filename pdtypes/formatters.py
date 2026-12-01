@@ -58,11 +58,12 @@ class PdtypesDataFrameFormatter(DataFrameFormatter):
     def format_col(self, i: int) -> List[str]:
         """Format column, add dtype ahead"""
         frame = self.tr_frame
+        # one positional lookup per column instead of three
+        col = frame.iloc[:, i]
         formatter = self._get_formatter(i)
-        dtype = frame.iloc[:, i].dtype.name
 
-        return [f"<{dtype}>"] + format_array(
-            frame.iloc[:, i]._values,
+        return [f"<{col.dtype.name}>"] + format_array(
+            col._values,
             formatter,
             float_format=self.float_format,
             na_rep=self.na_rep,
