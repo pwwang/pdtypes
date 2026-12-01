@@ -1,17 +1,21 @@
-site_name: liquidpy
-repo_url: https://github.com/pwwang/liquidpy
-repo_name: pwwang/liquidpy
+site_name: pdtypes
+site_description: Show pandas data frame dtypes in terminal and notebooks
+site_url: https://pwwang.github.io/pdtypes/
+repo_url: https://github.com/pwwang/pdtypes
+repo_name: pwwang/pdtypes
+edit_uri: edit/master/docs/
+
 theme:
-    favicon: favicon.png
-    logo: favicon.png
+    name: material
     icon:
         repo: fontawesome/brands/github
-    name: 'material'
     font:
         text: 'Ubuntu'
         code: 'Ubuntu Mono'
     features:
         - navigation.top
+        - content.code.copy
+
 markdown_extensions:
     - markdown.extensions.admonition
     - pymdownx.magiclink
@@ -19,17 +23,13 @@ markdown_extensions:
         preserve_tabs: true
     - toc:
         baselevel: 2
+
 plugins:
     - search # necessary for search to work
-    - mkapi
+
 extra_css:
     - style.css
+
 nav:
     - 'Home': 'index.md'
-    - 'Basics': 'basics.md'
-    - 'Compatibility with standard liquid': 'standard.md'
-    - 'Compatibility with jekyll liquid': 'jekyll.md'
-    - 'Compatibility with shopify-extended liquid': 'shopify.md'
-    - 'Wild mode': 'wild.md'
     - 'Change log': 'changelog.md'
-    - 'API': 'mkapi/api/liquid'

@@ -1,3 +1,6 @@
+import inspect
+import re
+
 import pytest
 import pdtypes
 import pandas as pd
@@ -90,3 +93,46 @@ def test_patched_not_affecting_original_footer(patched, df):
         assert "I am a DF" in df._repr_html_()
         assert "Groups" in gf._repr_html_()
         assert "I am a DF" in df._repr_html_()
+
+
+def test_to_html_without_index(patched, df):
+    """to_html(index=False) must not crash when patched."""
+    html = df.to_html(index=False)
+    assert "&lt;int64&gt;" in html
+
+
+def test_to_html_without_index_empty_frame(patched):
+    """The same path must work for an empty frame."""
+    html = pd.DataFrame().to_html(index=False)
+    assert "<table" in html
+
+
+def test_multiindex_to_html_sparsify_false(patched):
+    """MultiIndex HTML without sparsify must render, on every pandas minor."""
+    if "sparsify" not in inspect.signature(pd.DataFrame.to_html).parameters:
+        pytest.skip("to_html has no sparsify argument on this pandas")
+    mi = pd.DataFrame(
+        {"a": [1, 1, 2, 2], "b": [1, 2, 1, 2], "c": [10, 20, 30, 40]}
+    ).set_index(["a", "b"])
+    html = mi.to_html(sparsify=False)
+    assert "&lt;int64&gt;" in html
+
+
+def test_vertical_truncation_separator_position(patched):
+    """The '...' separator row must sit after max_rows rows, not one early."""
+    frame = pd.DataFrame({f"v{i}": range(30) for i in range(2)})
+    with pd.option_context("display.max_rows", 10):
+        html = frame._repr_html_()
+
+    rows = re.findall(r"<tr>.*?</tr>", html, re.S)
+    labels = []
+    for row in rows:
+        cells = re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", row, re.S)
+        labels.append(re.sub(r"<[^>]+>", "", cells[0]).strip() if cells else "")
+
+    assert "..." in labels, labels
+    sep = labels.index("...")
+    head = [x for x in labels[:sep] if x]
+    tail = [x for x in labels[sep + 1 :] if x]
+    assert head == ["0", "1", "2", "3", "4"], labels
+    assert tail == ["25", "26", "27", "28", "29"], labels

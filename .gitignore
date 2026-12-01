@@ -102,7 +102,6 @@ venv.bak/
 
 # mkdocs documentation
 /site
-/docs/index.md
 
 # mypy
 .mypy_cache/
@@ -112,7 +111,6 @@ venv.bak/
 
 .vscode
 docs/api/
-docs/index.md
 
 .history/
 
