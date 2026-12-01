@@ -58,7 +58,7 @@ class PdtypesDataFrameFormatter(DataFrameFormatter):
     def format_col(self, i: int) -> List[str]:
         """Format column, add dtype ahead"""
         frame = self.tr_frame
-        # one positional lookup per column instead of three
+        # one positional lookup per column instead of two
         col = frame.iloc[:, i]
         formatter = self._get_formatter(i)
 
@@ -71,16 +71,6 @@ class PdtypesDataFrameFormatter(DataFrameFormatter):
             decimal=self.decimal,
             leading_space=self.index,
         )
-
-    def _truncate_horizontally(self) -> None:
-        """Patch it to keep `_datar` metadata when truncating horizontally"""
-        if "_datar" not in self.tr_frame._metadata:
-            super()._truncate_horizontally()
-        else:
-            # pwwang/datar#208
-            meta = self.tr_frame._datar
-            super()._truncate_horizontally()
-            self.tr_frame._datar = meta
 
 
 class PdtypesGenericArrayFormatter(GenericArrayFormatter):
