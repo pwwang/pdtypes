@@ -28,6 +28,7 @@ dev = [
     "pyarrow",  # pandas 2.2 warns about pyarrow not being installed
     "ipykernel",
     "jinja2",
+    "hypothesis>=6.141.1",
 ]
 
 [tool.black]

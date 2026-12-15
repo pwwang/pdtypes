@@ -1,0 +1,85 @@
+{
+ "repo": "pdtypes",
+ "suite": {
+  "rc": 0,
+  "wall_s": 1.9,
+  "tail": ".........                                                                [100%]\n============================= slowest 5 durations ==============================\n0.30s call     tests/property/test_groupby_formatters.py::test_groupby_footer_scoped_to_render_and_preserves_attrs\n0.22s call     tests/property/test_patch_and_metadata.py::test_patch_unpatch_toggle_idempotent_and_hooks_agree\n0.14s call     tests/property/test_html_formatters.py::test_patched_dtype_annotations_match_columns\n0.13s call     tests/property/test_groupby_formatters.py::test_groupby_footer_handles_none_and_arbitrary_grouper_names\n0.13s call     tests/property/test_patch_and_metadata.py::test_truncate_horizontally_metadata_contract\n9 passed in 1.67s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_html_formatters.py::test_to_html_without_index_preserves_dtype_row",
+   "pre_fix_commit": "3e5ccb6c485fa3ab00de6bc8a302321361e53ddc",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.4,
+   "tail": "E   UnboundLocalError: cannot access local variable 'index_values' where it is not associated with a value\nE   Failing test case: test_to_html_without_index_preserves_dtype_row(\nE       df=Empty DataFrame\nE       Columns: []\nE       Index: [],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_html_formatters.py::test_to_html_without_index_preserves_dtype_row\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.18s"
+  },
+  {
+   "nodeid": "tests/property/test_html_formatters.py::test_multiindex_html_rendering_both_sparsify_modes",
+   "pre_fix_commit": "49c5e9300f5e223a1ba9e9d3748d006beefdfa15",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.5,
+   "tail": "E   Failing test case: test_multiindex_html_rendering_both_sparsify_modes(\nE       case=(          col-1\nE                       \nE        idx-a \u5217 <int64>\nE        0     a       0, 1, False),  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_html_formatters.py::test_multiindex_html_rendering_both_sparsify_modes\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.26s"
+  },
+  {
+   "nodeid": "tests/property/test_html_formatters.py::test_vertical_truncation_separator_position",
+   "pre_fix_commit": "3e5ccb6c485fa3ab00de6bc8a302321361e53ddc",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "es-3e5ccb6c48/tests/property/test_html_formatters.py:105\nE           /home/pwwang/github/pdtypes/.venv/lib/python3.12/site-packages/pandas/core/array_algos/take.py:339\nE           /home/pwwang/github/pdtypes/.venv/lib/python3.12/site-packages/pandas/core/common.py:143\nE           (and 31 more with settings.verbosity >= verbose)\n=========================== short test summary info ============================\nFAILED tests/property/test_html_formatters.py::test_vertical_truncation_separator_position\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.57s"
+  },
+  {
+   "nodeid": "tests/property/test_html_formatters.py::test_patched_dtype_annotations_match_columns",
+   "pre_fix_commit": "943952eaa3daa5775312bee1befcfea4a1fc4e6f",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.2,
+   "tail": "rror: cannot import name 'Mapping' from 'pandas.io.formats.html' (/home/pwwang/github/pdtypes/.venv/lib/python3.12/site-packages/pandas/io/formats/html.py)\nE   Failing test case: test_patched_dtype_annotations_match_columns(\nE       df=Empty DataFrame\nE       Columns: []\nE       Index: [],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_html_formatters.py::test_patched_dtype_annotations_match_columns\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.89s"
+  },
+  {
+   "nodeid": "tests/property/test_patch_and_metadata.py::test_patch_unpatch_toggle_idempotent_and_hooks_agree",
+   "pre_fix_commit": "0136087f54bae16d95f99ef9685cece1c86feca0",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.9,
+   "tail": "(\nE   ImportError: cannot import name 'GenericArrayFormatter' from 'pandas.io.formats.format' (/home/pwwang/github/pdtypes/.venv/lib/python3.12/site-packages/pandas/io/formats/format.py)\nE   Failing test case: test_patch_unpatch_toggle_idempotent_and_hooks_agree(\nE       ops=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_patch_and_metadata.py::test_patch_unpatch_toggle_idempotent_and_hooks_agree\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.64s"
+  },
+  {
+   "nodeid": "tests/property/test_patch_and_metadata.py::test_nested_dataframe_cell_collapses_in_text_and_html",
+   "pre_fix_commit": "0136087f54bae16d95f99ef9685cece1c86feca0",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "ailing test case: test_nested_dataframe_cell_collapses_in_text_and_html(\nE       # The test always failed when commented parts were varied together.\nE       inner_rows=0,  # or any other generated value\nE       inner_cols=0,  # or any other generated value\nE       outer_rows=1,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_patch_and_metadata.py::test_nested_dataframe_cell_collapses_in_text_and_html\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.64s"
+  },
+  {
+   "nodeid": "tests/property/test_patch_and_metadata.py::test_truncate_horizontally_metadata_contract",
+   "pre_fix_commit": "8a7c7d2fdc92636de0c08f258d4faee7bfbcc7cb",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 5.4,
+   "tail": "ow columns to be created via a new attribute name - see https://pandas.pydata.org/docs/dev/user_guide/indexing.html#attribute-access\nE   Failing test case: test_truncate_horizontally_metadata_contract(\nE       case=({'a': [0], 'b': [0], 'x-y': [0], '\u5217': [0]},\nE        2,\nE        None),  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_patch_and_metadata.py::test_truncate_horizontally_metadata_contract\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 2.03s"
+  },
+  {
+   "nodeid": "tests/property/test_groupby_formatters.py::test_groupby_footer_handles_none_and_arbitrary_grouper_names",
+   "pre_fix_commit": "ddf33274f868609dc10a9149bb01c375655c9f9f",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.2,
+   "tail": "E       case=(   g  v\nE        0  0  0\nE        1  0  1, [0    0\nE         1    0\nE         dtype: int64]),  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_groupby_formatters.py::test_groupby_footer_handles_none_and_arbitrary_grouper_names\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.90s"
+  },
+  {
+   "nodeid": "tests/property/test_groupby_formatters.py::test_groupby_footer_scoped_to_render_and_preserves_attrs",
+   "pre_fix_commit": "a935250377c86a0b9d1daf27cce10d101bd697ab",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.2,
+   "tail": "ort name 'Mapping' from 'pandas.io.formats.html' (/home/pwwang/github/pdtypes/.venv/lib/python3.12/site-packages/pandas/io/formats/html.py)\nE   Failing test case: test_groupby_footer_scoped_to_render_and_preserves_attrs(\nE       frame=   g  v\nE       0  0  0\nE       1  0  1,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_groupby_formatters.py::test_groupby_footer_scoped_to_render_and_preserves_attrs\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.96s"
+  }
+ ],
+ "errors": []
+}
