@@ -1,0 +1,228 @@
+{
+ "repo": "pdtypes",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_html_formatters.py::test_to_html_without_index_preserves_dtype_row",
+   "invariant": "Rendering any DataFrame to HTML with index=False succeeds and keeps one escaped dtype marker per column.",
+   "primary_fix": "9f5448607b68c099aaa4894303a305a0e6bae9f4",
+   "fix_commits": [
+    "9f5448607b68c099aaa4894303a305a0e6bae9f4"
+   ],
+   "pre_fix_commit": "3e5ccb6c485fa3ab00de6bc8a302321361e53ddc",
+   "demonstrated": "confirmed: FAILED at pre-fix 3e5ccb6c48"
+  },
+  {
+   "nodeid": "tests/property/test_html_formatters.py::test_multiindex_html_rendering_both_sparsify_modes",
+   "invariant": "MultiIndex DataFrames render to HTML in both sparsify modes with one escaped dtype marker per column and no Index.format failure.",
+   "primary_fix": "35d8bc8becbc204a9ed4386a17da30af0e215204",
+   "fix_commits": [
+    "35d8bc8becbc204a9ed4386a17da30af0e215204",
+    "9f5448607b68c099aaa4894303a305a0e6bae9f4"
+   ],
+   "pre_fix_commit": "49c5e9300f5e223a1ba9e9d3748d006beefdfa15",
+   "demonstrated": "confirmed: FAILED at pre-fix 49c5e9300f"
+  },
+  {
+   "nodeid": "tests/property/test_html_formatters.py::test_vertical_truncation_separator_position",
+   "invariant": "Vertical HTML truncation places the single '...' separator after the expected head and tail index rows, never one row early.",
+   "primary_fix": "9f5448607b68c099aaa4894303a305a0e6bae9f4",
+   "fix_commits": [
+    "9f5448607b68c099aaa4894303a305a0e6bae9f4"
+   ],
+   "pre_fix_commit": "3e5ccb6c485fa3ab00de6bc8a302321361e53ddc",
+   "demonstrated": "confirmed: FAILED at pre-fix 3e5ccb6c48"
+  },
+  {
+   "nodeid": "tests/property/test_html_formatters.py::test_patched_dtype_annotations_match_columns",
+   "invariant": "With patched formatters, text and HTML output annotate every column's dtype the expected number of times for arbitrary frames.",
+   "primary_fix": "d763611c78005af7500840fc07c1da5408e3ca51",
+   "fix_commits": [
+    "d763611c78005af7500840fc07c1da5408e3ca51",
+    "0df06f6d5151a0e02f531080deb4831c711cf015"
+   ],
+   "pre_fix_commit": "943952eaa3daa5775312bee1befcfea4a1fc4e6f",
+   "demonstrated": "confirmed: FAILED at pre-fix 943952eaa3"
+  },
+  {
+   "nodeid": "tests/property/test_patch_and_metadata.py::test_patch_unpatch_toggle_idempotent_and_hooks_agree",
+   "invariant": "patch and unpatch are idempotent inverse operations that keep all public and private formatter hooks in agreement and toggle dtype annotations.",
+   "primary_fix": "0df06f6d5151a0e02f531080deb4831c711cf015",
+   "fix_commits": [
+    "0df06f6d5151a0e02f531080deb4831c711cf015"
+   ],
+   "pre_fix_commit": "0136087f54bae16d95f99ef9685cece1c86feca0",
+   "demonstrated": "confirmed: FAILED at pre-fix 0136087f54"
+  },
+  {
+   "nodeid": "tests/property/test_patch_and_metadata.py::test_nested_dataframe_cell_collapses_in_text_and_html",
+   "invariant": "A DataFrame embedded in an object cell collapses to <DF RxC> in text and escaped HTML for arbitrary nested shapes.",
+   "primary_fix": "0df06f6d5151a0e02f531080deb4831c711cf015",
+   "fix_commits": [
+    "0df06f6d5151a0e02f531080deb4831c711cf015"
+   ],
+   "pre_fix_commit": "0136087f54bae16d95f99ef9685cece1c86feca0",
+   "demonstrated": "confirmed: FAILED at pre-fix 0136087f54"
+  },
+  {
+   "nodeid": "tests/property/test_patch_and_metadata.py::test_truncate_horizontally_metadata_contract",
+   "invariant": "Horizontal formatter truncation preserves declared _datar metadata and never invents _datar on frames that do not declare it.",
+   "primary_fix": "3ea7be4f5c1823462716b541ec56564d20889684",
+   "fix_commits": [
+    "8a7c7d2fdc92636de0c08f258d4faee7bfbcc7cb",
+    "3ea7be4f5c1823462716b541ec56564d20889684"
+   ],
+   "pre_fix_commit": "8a7c7d2fdc92636de0c08f258d4faee7bfbcc7cb",
+   "demonstrated": "confirmed: FAILED at pre-fix 8a7c7d2fdc"
+  },
+  {
+   "nodeid": "tests/property/test_groupby_formatters.py::test_groupby_footer_handles_none_and_arbitrary_grouper_names",
+   "invariant": "Groupby text and HTML footers stringify all grouper names, including None, and agree on names and group count.",
+   "primary_fix": "af5f8677ac81dd1f0e793f395c757c376c860726",
+   "fix_commits": [
+    "af5f8677ac81dd1f0e793f395c757c376c860726",
+    "0df06f6d5151a0e02f531080deb4831c711cf015"
+   ],
+   "pre_fix_commit": "ddf33274f868609dc10a9149bb01c375655c9f9f",
+   "demonstrated": "confirmed: FAILED at pre-fix ddf33274f8"
+  },
+  {
+   "nodeid": "tests/property/test_groupby_formatters.py::test_groupby_footer_scoped_to_render_and_preserves_attrs",
+   "invariant": "Groupby footers are scoped to their render, preserve the frame's attrs and temporary class state, and restore it when rendering raises.",
+   "primary_fix": "55fc9ba3d580b9a3d70ecea05a7c2bf5f3235705",
+   "fix_commits": [
+    "55fc9ba3d580b9a3d70ecea05a7c2bf5f3235705"
+   ],
+   "pre_fix_commit": "a935250377c86a0b9d1daf27cce10d101bd697ab",
+   "demonstrated": "confirmed: FAILED at pre-fix a935250377"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "9f5448607b68c099aaa4894303a305a0e6bae9f4",
+   "date": "2026-12-01",
+   "subject": "fix: three rendering defects, pandas 2.0-3.0 warning cleanup",
+   "module": "pdtypes/formatters.py",
+   "kind": "code",
+   "test": "tests/property/test_html_formatters.py::test_to_html_without_index_preserves_dtype_row"
+  },
+  {
+   "sha": "787a67cbd4d28dfa3ce7daf94ed1dd84aecddb52",
+   "date": "2026-01-23",
+   "subject": "ci(fix): include pandas version in pytest results filename for better traceability",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow only - pytest results filename change"
+  },
+  {
+   "sha": "35d8bc8becbc204a9ed4386a17da30af0e215204",
+   "date": "2026-01-23",
+   "subject": "fix: handle pandas version (adopting pandas v3) differences in HTMLFormatter index formatting",
+   "module": "pdtypes/formatters.py",
+   "kind": "code",
+   "test": "tests/property/test_html_formatters.py::test_multiindex_html_rendering_both_sparsify_modes"
+  },
+  {
+   "sha": "3ea7be4f5c1823462716b541ec56564d20889684",
+   "date": "2024-03-04",
+   "subject": "fix: patch DataFrameFormatter._truncate_horizontally to keep metadata for datar",
+   "module": "pdtypes/formatters.py",
+   "kind": "code",
+   "test": "tests/property/test_patch_and_metadata.py::test_truncate_horizontally_metadata_contract"
+  },
+  {
+   "sha": "8a7c7d2fdc92636de0c08f258d4faee7bfbcc7cb",
+   "date": "2024-03-04",
+   "subject": "fix: patch DataFrameFormatter._truncate_horizontally to keep metadata for datar",
+   "module": "pdtypes/formatters.py",
+   "kind": "code",
+   "test": "tests/property/test_patch_and_metadata.py::test_truncate_horizontally_metadata_contract"
+  },
+  {
+   "sha": "3d47ea6a92abd198f810fe2d1a2f8d1d94c5538e",
+   "date": "2024-01-22",
+   "subject": "fix: fix python3.9 support on pandas 2.0.*",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "packaging/dependency metadata only - pyproject and lockfile, no runtime change"
+  },
+  {
+   "sha": "0df06f6d5151a0e02f531080deb4831c711cf015",
+   "date": "2024-01-22",
+   "subject": "fix: adopt for pandas 2.2 (#2)",
+   "module": "pdtypes/formatters.py",
+   "kind": "code",
+   "test": "tests/property/test_patch_and_metadata.py::test_patch_unpatch_toggle_idempotent_and_hooks_agree"
+  },
+  {
+   "sha": "0136087f54bae16d95f99ef9685cece1c86feca0",
+   "date": "2023-10-07",
+   "subject": "Fix CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow only"
+  },
+  {
+   "sha": "d763611c78005af7500840fc07c1da5408e3ca51",
+   "date": "2023-10-07",
+   "subject": "Fix for pandas 2.1",
+   "module": "pdtypes/formatters.py",
+   "kind": "code",
+   "test": "tests/property/test_html_formatters.py::test_patched_dtype_annotations_match_columns"
+  },
+  {
+   "sha": "55fc9ba3d580b9a3d70ecea05a7c2bf5f3235705",
+   "date": "2022-03-02",
+   "subject": "\ud83d\udc1b Fix df display not recovered after grouped df",
+   "module": "pdtypes/groupby.py",
+   "kind": "code",
+   "test": "tests/property/test_groupby_formatters.py::test_groupby_footer_scoped_to_render_and_preserves_attrs"
+  },
+  {
+   "sha": "af5f8677ac81dd1f0e793f395c757c376c860726",
+   "date": "2022-02-16",
+   "subject": "\ud83d\ude91 Fix when there is None in grouper.names",
+   "module": "pdtypes/groupby.py",
+   "kind": "code",
+   "test": "tests/property/test_groupby_formatters.py::test_groupby_footer_handles_none_and_arbitrary_grouper_names"
+  },
+  {
+   "sha": "b748952679451fa3cdc0baf53ade713286182fc7",
+   "date": "2022-01-27",
+   "subject": "\ud83d\udc9a Fix pandas version in CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow only"
+  },
+  {
+   "sha": "216430a4c271c958678973c06c6d778d998810a6",
+   "date": "2022-01-27",
+   "subject": "\ud83d\udc9a Fix pandas version in CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "packaging/dependency metadata only - pyproject pandas version constraint, no runtime change"
+  },
+  {
+   "sha": "80a59b4e382575e0a140445c7d527ee35b3891b4",
+   "date": "2022-01-27",
+   "subject": "\ud83d\udc9a Fix pandas version in CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "packaging/dependency metadata only - CI workflow and pyproject pandas version constraint, no runtime change"
+  },
+  {
+   "sha": "c0aa54d1eda5a47beb20ade718c9311fedb01c38",
+   "date": "2022-01-27",
+   "subject": "\ud83d\udc9a Fix pandas version in CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow only"
+  }
+ ]
+}
