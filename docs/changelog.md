@@ -3,6 +3,11 @@
 See the [releases page](https://github.com/pwwang/pdtypes/releases) for the
 full history.
 
+## 0.4.1
+
+- test: document implicit invariants and add counterexample/xfail tests (#5)
+- test: property tests for historical bug fixes (#6)
+
 ## 0.4.0
 
 - fix: three rendering defects, pandas 2.0-3.0 warning cleanup
