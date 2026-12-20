@@ -45,6 +45,17 @@ def _format_multi(index, sparsify):
 class PdtypesDataFrameFormatter(DataFrameFormatter):
     """Custom formatter for DataFrame"""
 
+    def _truncate_horizontally(self) -> None:
+        """Keep declared _metadata attributes when columns are dropped."""
+        declared = {
+            name: getattr(self.tr_frame, name)
+            for name in getattr(self.tr_frame, "_metadata", ())
+            if hasattr(self.tr_frame, name)
+        }
+        super()._truncate_horizontally()
+        for name, value in declared.items():
+            object.__setattr__(self.tr_frame, name, value)
+
     def get_strcols(self) -> List[List[str]]:
         strcols = self._get_strcols_without_index()
 
